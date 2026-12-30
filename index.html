@@ -5,6 +5,7 @@
 <link rel="canonical" href="https://sergivilamasip.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23d8433f' d='M2 0h5v1h1v1h1v5H8v1H7v1H2V8H1V7H0V2h1V1h1z'/%3E%3Cpath fill='%23fff' d='M3 2h4v1H4v1h2v1h1v1H6v1H2V6h3V5H3V4H2V3h1z'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Sergi Vila · Sergi’s Subway"><meta property="og:description" content="Business student at ESADE, into markets and testing ideas with data. Hop on: six cars, one for each part of my work."><meta property="og:url" content="https://sergivilamasip.com/"><meta property="og:image" content="https://sergivilamasip.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Sergi Vila", "alternateName": "Sergi’s Subway", "url": "https://sergivilamasip.com/"}, {"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://sergivilamasip.com/", "mainEntity": {"@type": "Person", "name": "Sergi Vila", "alternateName": "Sergi Vila Masip", "url": "https://sergivilamasip.com/", "description": "Business student at ESADE, into markets and testing ideas with data.", "sameAs": ["https://www.linkedin.com/in/sergivilamasip/", "https://github.com/SergiVM250"]}}]</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+15&display=swap">
 <style>
@@ -21,7 +22,7 @@ canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
 .row{display:flex;justify-content:center;gap:3px}
 .flap{background:linear-gradient(#3d3245 49%,#17111b 49% 52%,#382d3f 52%);color:#fff5e4;font-weight:400;text-align:center;width:17px;height:26px;font-size:24px;line-height:25px}
 #msg .flap{color:#ffd23f}
-h1{margin:0 0 10px;gap:5px}h1 .flap{width:58px;height:74px;font-size:76px;line-height:72px}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#name{margin:0 0 10px}#name .flap{width:58px;height:74px;font-size:76px;line-height:72px}
 .case p{margin:9px 0 0;font-size:17px;line-height:1.35}
 .train{position:absolute;left:0;right:0;}
 .hint{position:absolute;top:calc(100% + 16px);left:50%;z-index:2;margin:0;transform:translateX(-50%);padding:6px 16px 8px;background:#ffd23f;color:#33202b;box-shadow:0 0 0 3px #33202b,6px 6px 0 3px rgb(20 10 30/.25);font:26px/1 "Jersey 15","Courier New",monospace;white-space:nowrap;pointer-events:none;animation:hint 1.2s steps(1) infinite}
@@ -135,14 +136,14 @@ dialog:not(.shut) .letter{animation:let .6s steps(12) .3s both}@keyframes let{fr
 
 .pass .nx{margin:0 16px 16px;padding:9px 12px 10px;background:#ffd23f;color:#33202b;box-shadow:0 0 0 3px #33202b;font-size:16px;line-height:1.35}.pass .nx b{display:block;font:22px/1.1 "Jersey 15","Courier New",monospace}
 .bt{grid-column:1/-1;padding:14px 18px 16px;background:#a9d6ee;color:#33202b;box-shadow:inset 0 0 0 3px #33202b,inset 0 0 0 6px #d5ecf8}.bt p{margin-top:6px}.bt a{color:#1b4a94;font-weight:700}
-@media(max-width:760px){.case{padding:12px 10px}h1 .flap{width:46px;height:60px;font-size:62px;line-height:58px}#msg .flap{width:15px;font-size:21px}#msg{gap:2px}.case p{font-size:16px}
+@media(max-width:760px){.case{padding:12px 10px}#name .flap{width:46px;height:60px;font-size:62px;line-height:58px}#msg .flap{width:15px;font-size:21px}#msg{gap:2px}.case p{font-size:16px}
 .board{padding-top:22px}.case p{display:none}.scene{height:calc(100vh - 108px);height:calc(100svh - 108px)}.bar{height:108px;flex-wrap:wrap;gap:0 10px;padding:8px 12px;align-content:space-between}.tick{flex:0 0 100%;order:-1;margin:0;font-size:25px}#pl,#nx{flex:1}}
 @media(max-height:700px){.hint{top:calc(100% + 1px);font-size:20px;padding:3px 12px 5px}.hint::before,.hint::after{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hola{animation:hola 1.6s steps(1) infinite}@keyframes hola{50%{transform:translateY(-1px)}}@media (prefers-reduced-motion:reduce){.hola{animation:none}}
 </style></head><body>
 <header class="scene"><canvas aria-hidden="true"></canvas>
-<div class="board"><div class="case"><h1 class="row" id="name" aria-label="Sergi Vila"></h1><div class="row" id="msg" aria-hidden="true"></div><p>Business student at ESADE, into markets and testing ideas with data.</p></div><p class="hint"><span class="ck">Click</span><span class="tp">Tap</span> a car to step in</p></div>
+<div class="board"><div class="case"><h1 class="sr">Sergi Vila</h1><div class="row" id="name" aria-hidden="true"></div><div class="row" id="msg" aria-hidden="true"></div><p>Business student at ESADE, into markets and testing ideas with data.</p></div><p class="hint"><span class="ck">Click</span><span class="tp">Tap</span> a car to step in</p></div>
 <div class="train"><nav aria-label="Sections"></nav></div></header>
 <div class="bar"><button id="pl">Pause</button><button id="nx">Next stop</button><div class="tick" aria-hidden="true"><div id="tk"></div></div></div>
 <dialog aria-labelledby="dt" aria-modal="true"><div class="dr l"><span><i class="rd"></i></span></div><div class="dr r"><span><i class="rd"></i></span></div><div class="car-in">

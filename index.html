@@ -24,6 +24,12 @@ canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
 h1{margin:0 0 10px;gap:5px}h1 .flap{width:58px;height:74px;font-size:76px;line-height:72px}
 .case p{margin:9px 0 0;font-size:17px;line-height:1.35}
 .train{position:absolute;left:0;right:0;}
+.hint{position:absolute;top:calc(100% + 16px);left:50%;z-index:2;margin:0;transform:translateX(-50%);padding:6px 16px 8px;background:#ffd23f;color:#33202b;box-shadow:0 0 0 3px #33202b,6px 6px 0 3px rgb(20 10 30/.25);font:26px/1 "Jersey 15","Courier New",monospace;white-space:nowrap;pointer-events:none;animation:hint 1.2s steps(1) infinite}
+.hint::before{content:"";position:absolute;bottom:100%;left:22px;right:22px;height:16px;border:solid #33202b;border-width:0 4px}
+.hint::after{content:"";position:absolute;top:100%;left:50%;width:20px;height:11px;margin:3px 0 0 -10px;background:#33202b;clip-path:polygon(0 0,100% 0,100% 27%,80% 27%,80% 55%,60% 55%,60% 100%,40% 100%,40% 55%,20% 55%,20% 27%,0 27%)}
+@keyframes hint{50%{background:#ffe58c}}
+.hint .tp{display:none}@media(hover:none){.hint .tp{display:inline}.hint .ck{display:none}}
+.hop .car{animation:hop .5s steps(6) 1}@keyframes hop{0%,100%{transform:none}45%{transform:translateY(-6px)}}.hop a:nth-child(1) .car{animation-delay:1.40s}.hop a:nth-child(2) .car{animation-delay:1.54s}.hop a:nth-child(3) .car{animation-delay:1.68s}.hop a:nth-child(4) .car{animation-delay:1.82s}.hop a:nth-child(5) .car{animation-delay:1.96s}.hop a:nth-child(6) .car{animation-delay:2.10s}
 nav{display:grid;grid-template-columns:repeat(var(--n),var(--cw));width:max-content;margin:0 auto;user-select:none;-webkit-user-select:none}
 nav a{display:block;color:inherit;text-decoration:none;outline-offset:-4px}
 nav a svg{width:100%;height:auto;overflow:visible}
@@ -131,11 +137,12 @@ dialog:not(.shut) .letter{animation:let .6s steps(12) .3s both}@keyframes let{fr
 .bt{grid-column:1/-1;padding:14px 18px 16px;background:#a9d6ee;color:#33202b;box-shadow:inset 0 0 0 3px #33202b,inset 0 0 0 6px #d5ecf8}.bt p{margin-top:6px}.bt a{color:#1b4a94;font-weight:700}
 @media(max-width:760px){.case{padding:12px 10px}h1 .flap{width:46px;height:60px;font-size:62px;line-height:58px}#msg .flap{width:15px;font-size:21px}#msg{gap:2px}.case p{font-size:16px}
 .board{padding-top:22px}.case p{display:none}.scene{height:calc(100vh - 108px);height:calc(100svh - 108px)}.bar{height:108px;flex-wrap:wrap;gap:0 10px;padding:8px 12px;align-content:space-between}.tick{flex:0 0 100%;order:-1;margin:0;font-size:25px}#pl,#nx{flex:1}}
+@media(max-height:700px){.hint{top:calc(100% + 1px);font-size:20px;padding:3px 12px 5px}.hint::before,.hint::after{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hola{animation:hola 1.6s steps(1) infinite}@keyframes hola{50%{transform:translateY(-1px)}}@media (prefers-reduced-motion:reduce){.hola{animation:none}}
 </style></head><body>
 <header class="scene"><canvas aria-hidden="true"></canvas>
-<div class="board"><div class="case"><h1 class="row" id="name" aria-label="Sergi"></h1><div class="row" id="msg" aria-hidden="true"></div><p>Business student at ESADE, into markets and testing ideas with data.</p></div></div>
+<div class="board"><div class="case"><h1 class="row" id="name" aria-label="Sergi Vila"></h1><div class="row" id="msg" aria-hidden="true"></div><p>Business student at ESADE, into markets and testing ideas with data.</p></div><p class="hint"><span class="ck">Click</span><span class="tp">Tap</span> a car to step in</p></div>
 <div class="train"><nav aria-label="Sections"></nav></div></header>
 <div class="bar"><button id="pl">Pause</button><button id="nx">Next stop</button><div class="tick" aria-hidden="true"><div id="tk"></div></div></div>
 <dialog aria-labelledby="dt" aria-modal="true"><div class="dr l"><span><i class="rd"></i></span></div><div class="dr r"><span><i class="rd"></i></span></div><div class="car-in">
@@ -319,9 +326,9 @@ const TR=$('.train');let T=3,RW=1,DD=100;
 const place=()=>{HL=Math.round(($('nav a').getBoundingClientRect().left-sc.getBoundingClientRect().left)/U)+1};
 const size=()=>{const w=sc.clientWidth,h=sc.clientHeight;U=Math.max(2,Math.min(5,Math.floor(h/236),Math.floor(w/270)));W=Math.ceil(w/U);H=Math.ceil(h/U);OX=w>=900?W*.31|0:0;cv.width=W;cv.height=H;cv.style.width=W*U+'px';cv.style.height=H*U+'px';GY=H-42;RW=w<640?2:1;const cn=6/RW;T=Math.floor((w-(RW>1?4:10))/64/cn*4)/4;T=Math.min(T,(h*.47)/76);const rh=Math.ceil(80*T/U);DD=10+Math.ceil(63*T/U)+(RW-1)*rh;sc.style.setProperty('--n',cn);$('nav').style.gridAutoRows=rh*U+'px';sc.dataset.rh=rh;sc.style.setProperty('--cw',64*T+'px');TR.style.top=(GY-9-(RW-1)*rh)*U-77*T+'px';place();draw2()};
 // ---- panel de letras
-const N=20,AB='ABCDEFGHIJKLMNOPRSTUVWY0123456789',flaps=(el,n)=>{el.innerHTML='<span class="flap"></span>'.repeat(n);return[...el.children]},nm=flaps($('#name'),5),ms=flaps($('#msg'),N),TM=new Map;
+const N=20,AB='ABCDEFGHIJKLMNOPRSTUVWY0123456789',flaps=(el,n)=>{el.innerHTML='<span class="flap"></span>'.repeat(n);return[...el.children]},nm=flaps($('#name'),10),ms=flaps($('#msg'),N),TM=new Map;
 const show=(f,t)=>{const p=Math.floor((f.length-t.length)/2);f.forEach((e,i)=>{const g=t[i-p]||'';clearInterval(TM.get(e));if(calm||e.dataset.g===g){e.textContent=g;return}e.dataset.g=g;let k=3+i%5+Math.floor(i/3);TM.set(e,setInterval(()=>{if(--k<=0){e.textContent=g;clearInterval(TM.get(e))}else e.textContent=AB[Math.random()*AB.length|0]},45))})};
-show(nm,'SERGI');let hov=-1;const say=()=>{const t=hov>=0?`${S[hov].n[0]} TRAIN  ${S[hov].n}`.toUpperCase():leg?('NEXT '+NM[md(Math.round(to),5)]):wait>2.6||!auto?NM[md(Math.round(cam),5)]:'PICK A CAR';show(ms,t);$('#led').textContent=leg?t:NM[md(Math.round(cam),5)]};
+show(nm,'SERGI VILA');let hov=-1;const say=()=>{const t=hov>=0?`${S[hov].n[0]} TRAIN  ${S[hov].n}`.toUpperCase():leg?('NEXT '+NM[md(Math.round(to),5)]):wait>2.6||!auto?NM[md(Math.round(cam),5)]:'PICK A CAR';show(ms,t);$('#led').textContent=leg?t:NM[md(Math.round(cam),5)]};
 // ---- viaje: parada, arrancar, correr, frenar
 let auto=!calm,leg=0,from=0,to=0,p0=0,wait=5,fast=1,last=0,said='';const D=$('dialog'),T1=11;
 const ease=p=>{const a=.22;return p<a?p*p/(2*a*(1-a)):p>1-a?1-(1-p)*(1-p)/(2*a*(1-a)):(p-a/2)/(1-a)};
@@ -378,7 +385,7 @@ $('.stops').innerHTML=S.map(s=>`<button style="--b:${s.c};--f:${s.t}" aria-label
 const wc=$('.wins canvas'),wx=wc.getContext('2d');
 // la ventana copia la parte de la ciudad que queda justo encima del tren
 const look=()=>{const h=Math.ceil($('.wins').clientHeight/U);if(wc.width!==W||wc.height!==h){wc.width=W;wc.height=h;wc.style.width=W*U+'px';wc.style.height=h*U+'px'}wx.drawImage(cv,0,Math.max(0,GY-DD-h+4),W,h,0,0,W,h)};
-let cur=0,busy=0;const lock=v=>{[sc,$('.bar')].forEach(e=>e.inert=v);document.documentElement.style.overflow=v?'hidden':''};const ms2=t=>new Promise(f=>setTimeout(f,calm?0:t)),cars=document.querySelectorAll('nav a');
+let cur=0,busy=0;const lock=v=>{if(v)$('.hint')?.remove();[sc,$('.bar')].forEach(e=>e.inert=v);document.documentElement.style.overflow=v?'hidden':''};const ms2=t=>new Promise(f=>setTimeout(f,calm?0:t)),cars=document.querySelectorAll('nav a');
 const zoom=async(i,back)=>{if(calm)return;const a=cars[i].getBoundingClientRect(),b=sc.getBoundingClientRect(),px=a.left+a.width/2-b.left,py=a.top+a.height*.45-b.top,k=Math.min(7,Math.max(innerWidth/a.width,innerHeight/a.height)*1.05);
 const L=[cv,$('.board'),TR];L.forEach(e=>{const o=e.getBoundingClientRect();e.style.transformOrigin=`${px-(o.left-b.left)}px ${py-(o.top-b.top)}px`});
 const X=b.width/2-px,Y=innerHeight/2-b.top-py,ms=back?330:430,t0=performance.now();
@@ -392,5 +399,5 @@ const route=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);i<0?shut():ope
 cars.forEach((a,i)=>a.onclick=e=>{e.preventDefault();go(i)});document.querySelectorAll('.stops button').forEach((b,i)=>b.onclick=()=>go(i));
 $('#close').onclick=shut;document.onkeydown=e=>{if(!D.open)return;if(e.key=='Escape'){e.preventDefault();return shut()}const k={ArrowRight:1,ArrowLeft:5}[e.key];if(k)go((cur+k)%6)};
 D.onclose=()=>{history.replaceState(null,'','#home');hov=-1;say()};
-new ResizeObserver(size).observe(sc);size();requestAnimationFrame(frame);addEventListener('hashchange',route);route();
+new ResizeObserver(size).observe(sc);size();requestAnimationFrame(frame);addEventListener('hashchange',route);$('nav').classList.add('hop');setTimeout(()=>$('nav').classList.remove('hop'),3200);route();
 }</script></body></html>
